@@ -79,6 +79,9 @@ export function Founders() {
               <p>{founder.role}</p>
             </div>
             <div className="bio">
+              <p className="mb-4 max-w-[44ch] leading-relaxed text-ink/90">
+                {founder.bio}
+              </p>
               <button
                 type="button"
                 className="btn more"

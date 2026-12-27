@@ -16,7 +16,7 @@ export const SUBSCRIBE_URL = process.env.NEXT_PUBLIC_SUBSCRIBE_URL ?? "";
 export const LINKS: Record<FormLinkKey, string> = {
   company: "",
   client: "",
-  intern: "",
+  intern: "https://forms.gle/ksE5cY5fU1Eg8Qm6A",
   linkedin1: "https://www.linkedin.com/in/ishita-saini-278b24308/",
   linkedin2: "https://www.linkedin.com/in/ridhima-chopra-096259379/",
 };
@@ -139,18 +139,18 @@ export const FOUNDERS_CONTENT = {
       id: "about1",
       name: "Ishita Saini",
       role: "Founder",
-      imageSrc: "/images/ishita.jpg",
+      imageSrc: "/images/ishita-founder.jpg",
       buttonLabel: "About Ishita",
-      bio: "More about Ishita is coming soon.",
+      bio: "I’ve always been the person who notices the small things, how a room feels, why certain visuals stay with you, the psychology behind what people connect with. Between studying business and creating content, I started Interlude Hour to bring that quieter, more thoughtful energy to brands that just need a breather.",
       linkedinKey: "linkedin1",
     },
     {
       id: "about2",
       name: "Ridhima Chopra",
       role: "Founder",
-      imageSrc: "/images/ridhima.jpg",
+      imageSrc: "/images/ridhima-founder.jpg",
       buttonLabel: "About Ridhima",
-      bio: "More about Ridhima is coming soon.",
+      bio: "i've always seen social media as a personal space to express, create and tell stories. that's what inspired me to start interlude hour, to bring that same experience to businesses, helping them build an online presence that feels authentic, engaging and uniquely theirs.",
       linkedinKey: "linkedin2",
     },
   ] satisfies FounderItem[],
@@ -159,27 +159,23 @@ export const FOUNDERS_CONTENT = {
 export const INTERN_CONTENT = {
   headingPrefix: "Intern ",
   headingEmphasis: "with us",
-  subtitle: "Four roles. Pick the one that sounds like you.",
+  subtitle: "Three roles. Pick the one that sounds like you.",
   cta: { label: "Apply to intern", form: "intern" as FormLinkKey },
   roles: [
     {
-      title: "Content strategist",
+      title: "Creative",
       description:
-        "Research trends, plan calendars and write ideas and captions.",
+        "Turns raw ideas into sharp concepts, scripts, and visual direction.",
     },
     {
-      title: "Video editor",
+      title: "Production",
       description:
-        "Cut reels and short videos with good pacing, sound and subtitles.",
+        "Brings concepts to life. editing, designing, and publishing final content.",
     },
     {
-      title: "Graphic designer",
+      title: "Management",
       description:
-        "Design posts, stories and carousels that fit each client’s look.",
-    },
-    {
-      title: "Community manager",
-      description: "Reply to comments and messages in the client’s voice.",
+        "Brings in clients, oversees both teams, and keeps every account growing.",
     },
   ],
 };
