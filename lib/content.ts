@@ -14,7 +14,7 @@ export const SITE_META = {
 export const SUBSCRIBE_URL = process.env.NEXT_PUBLIC_SUBSCRIBE_URL ?? "";
 
 export const LINKS: Record<FormLinkKey, string> = {
-  company: "",
+  company: "https://www.linkedin.com/company/interlude-hour/",
   client: "",
   intern: "https://forms.gle/ksE5cY5fU1Eg8Qm6A",
   linkedin1: "https://www.linkedin.com/in/ishita-saini-278b24308/",
