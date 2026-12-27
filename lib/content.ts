@@ -36,7 +36,7 @@ export const NAV_CONTENT = {
 };
 
 export const HERO_CONTENT = {
-  logoSrc: "/images/logo.jpg",
+  logoSrc: "/images/logo.png",
   logoAlt: "Interlude Hour logo",
   captionTitle: "Interlude Hour",
   taglineLine1: "Nothing generic. Launching soon.",

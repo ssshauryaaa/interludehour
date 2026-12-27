@@ -18,6 +18,10 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   title: SITE_META.title,
   description: SITE_META.description,
+  icons: {
+    icon: "/images/tab-icon.jpg",
+    apple: "/images/tab-icon.jpg",
+  },
   other: {
     "claude:search": SITE_META.description,
   },

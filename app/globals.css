@@ -38,6 +38,13 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(6.5rem + env(safe-area-inset-top, 0px));
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -45,6 +52,8 @@
     color: var(--ink);
     font: 400 1.05rem / 1.6 var(--font-figtree), system-ui, sans-serif;
     overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   h1,
@@ -213,8 +222,10 @@ nav a:active {
 
 /* Navbar */
 .top {
-  position: sticky;
+  position: fixed;
   top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
   z-index: 5;
   background: none;
   border: 0;
