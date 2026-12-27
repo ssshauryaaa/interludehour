@@ -134,7 +134,7 @@ export function Plans() {
 
         <div className="transition duration-500 starting:opacity-0 starting:translate-y-3 motion-reduce:transition-none" aria-live="polite">
           <h3 className="text-4xl font-extrabold md:text-5xl"><Flip value={plan.name} /></h3>
-          <p>Price on request</p>
+          <p className="mt-1 text-2xl font-bold text-[var(--lav)]"><Flip value={plan.price} delay={120} /></p>
           <dl className="my-6 grid grid-cols-3 gap-3 text-center">
             {[
               ["a month", plan.posts],
@@ -151,7 +151,7 @@ export function Plans() {
             {plan.features.map((f, i) => (
               <li
                 key={i}
-                className="border-b border-white/15 py-2.5 transition before:mr-2.5 before:text-[#bba8d8] before:content-['✦'] hover:translate-x-1.5"
+                className="border-b border-white/15 py-2.5 transition hover:translate-x-1.5"
               >
                 <Flip value={f} delay={350 + i * 180} />
               </li>
@@ -197,11 +197,12 @@ export function Plans() {
               </thead>
               {(
                 [
-                  ["Posts a month", (p) => p.posts],
-                  ["Reels included", (p) => p.reels || "—"],
-                  ["Platforms", (p) => p.features[0]],
-                  ["Content", (p) => p.features[1]],
-                  ["Updates", (p) => p.features[2]],
+                  ["Price", (p) => p.price],
+                  ["Posts & reels", (p) => `${p.posts - p.reels} posts + ${p.reels} reels`],
+                  ["Stories", (p) => p.stories],
+                  ["Platforms", (p) => p.platforms],
+                  ["Check-ins & shoots", (p) => p.support],
+                  ["Website", (p) => p.website],
                 ] as [string, (p: (typeof plans)[number]) => string | number][]
               ).map(([label, value]) => (
                 <tbody key={label} className="border-t border-white/10">

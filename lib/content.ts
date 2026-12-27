@@ -90,8 +90,13 @@ export const TIMELINE_CONTENT = {
 
 export interface PlanItem {
   name: string;
+  price: string;
   posts: number;
   reels: number;
+  stories: string;
+  platforms: string;
+  support: string;
+  website: string;
   features: string[];
 }
 
@@ -102,21 +107,56 @@ export const PLANS_CONTENT = {
   plans: [
     {
       name: "Starter",
+      price: "₹4999",
       posts: 8,
-      reels: 0,
-      features: ["1 platform", "Captions and hashtags", "Monthly summary"],
+      reels: 3,
+      stories: "10 stories",
+      platforms: "1 platform",
+      support: "Raw photos & videos for reels provided by client",
+      website: "Extra charges according to your needs",
+      features: [
+        "Includes 5 posts + 3 reels",
+        "10 stories",
+        "1 platform",
+        "Raw photos and videos to put in the reels shall be provided by the client",
+        "For a website, extra money will be charged according to your needs",
+      ],
+    },
+    {
+      name: "Standard",
+      price: "₹7999",
+      posts: 16,
+      reels: 6,
+      stories: "18 stories",
+      platforms: "1 platform",
+      support: "Monthly check-ins & 1 monthly batch shoot by the Interlude team",
+      website: "Extra charges according to your needs",
+      features: [
+        "Includes 10 posts + 6 reels",
+        "18 stories",
+        "1 platform",
+        "Monthly check ins",
+        "1 monthly batch shoot by the Interlude team",
+        "For a website, extra money will be charged according to your needs",
+      ],
     },
     {
       name: "Growth",
-      posts: 16,
-      reels: 4,
-      features: ["2 platforms", "Content calendar", "Fortnightly check-in"],
-    },
-    {
-      name: "Signature",
+      price: "₹14999",
       posts: 24,
-      reels: 8,
-      features: ["3 platforms", "Campaign strategy", "Weekly check-in"],
+      reels: 10,
+      stories: "26 stories",
+      platforms: "2 platforms",
+      support: "Weekly check-ins & 2 monthly batch shoots by the Interlude team",
+      website: "Website development included",
+      features: [
+        "Includes 14 posts + 10 reels",
+        "26 stories",
+        "2 platforms",
+        "Website development",
+        "Weekly check ins",
+        "2 monthly batch shoots by the Interlude team",
+      ],
     },
   ] satisfies PlanItem[],
 };
