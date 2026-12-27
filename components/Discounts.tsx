@@ -36,13 +36,13 @@ type Id = "commit" | "referral" | "founding" | "addon";
 
 const notch = "absolute size-7 rounded-full bg-[#0b1024]";
 
-function Ticket({ stub, label, name, picked, onPick, children }: {
-    stub: ReactNode; label: string; name: string; picked: boolean; onPick: () => void; children: ReactNode;
+function Ticket({ stub, label, name, picked, onPick, children, mint = false }: {
+    mint?: boolean; stub: ReactNode; label: string; name: string; picked: boolean; onPick: () => void; children: ReactNode;
 }) {
     return (
-        <article className={`group relative flex flex-col overflow-hidden rounded-3xl bg-[#1a2045] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_#9d7bff55] motion-reduce:transition-none md:flex-row ${picked ? "shadow-[0_0_0_2px_#f4ebdc,0_0_40px_#bba8d877]" : ""}`}>
+        <article className={`group relative flex flex-col overflow-hidden rounded-3xl bg-[#1a2045] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_#9d7bff55] motion-reduce:transition-none md:flex-row ${picked ? "shadow-[0_0_0_2px_#8fe3b0,0_0_36px_#8fe3b066]" : ""}`}>
             {/* coloured stub */}
-            <div className="relative flex shrink-0 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#e3d8f8] to-[#9c86cc] p-6 text-center text-[#0b1024] md:w-60">
+            <div className={`relative flex shrink-0 flex-col items-center justify-center overflow-hidden bg-gradient-to-br p-6 text-center text-[#0b1024] md:w-60 ${mint ? "from-[#d3f7e1] to-[#6fcf97]" : "from-[#e3d8f8] to-[#9c86cc]"}`}>
                 <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/50 transition-all duration-700 group-hover:left-[130%] motion-reduce:hidden" />
                 <strong className="text-5xl font-extrabold">{stub}</strong>
                 <span className="text-sm font-bold tracking-[0.3em] uppercase">{label}</span>
@@ -61,7 +61,7 @@ function Ticket({ stub, label, name, picked, onPick, children }: {
                     type="button"
                     aria-pressed={picked}
                     onClick={onPick}
-                    className={`min-h-12 w-full shrink-0 cursor-pointer rounded-full border-2 px-5 font-bold transition active:scale-90 md:w-36 ${picked ? "-rotate-3 border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-dashed border-[#bba8d8] hover:bg-white/10"}`}
+                    className={`min-h-12 w-full shrink-0 cursor-pointer rounded-full border-2 px-5 font-bold transition active:scale-90 md:w-36 ${picked ? "-rotate-3 border-[#8fe3b0] bg-[#8fe3b0] text-[#0b1024]" : "border-dashed border-[#bba8d8] hover:bg-white/10"}`}
                 >
                     {picked ? "✓ Collected" : "Collect"}
                 </button>
@@ -105,7 +105,7 @@ export function Discounts() {
                                 </button>
                             ))}
                             <button type="button" aria-pressed={upfront} onClick={() => setUpfront(!upfront)} className={pill(upfront)}>
-                                {upfront ? "✓ " : "+ "}Pay upfront: extra 5%
+                                {upfront ? "✓ " : "+ "}Pay upfront: <span className={upfront ? "" : "text-[#8fe3b0]"}>extra 5%</span>
                             </button>
                         </div>
                     </Ticket>
@@ -116,7 +116,7 @@ export function Discounts() {
                     </Ticket>
                 </Reveal>
                 <Reveal delay={100}>
-                    <Ticket {...ticket("founding")} stub="₹1,000" label="off" name="Founding client">
+                    <Ticket {...ticket("founding")} mint stub="₹1,000" label="off" name="Founding client">
                         <p>For our first 3 clients, in exchange for a testimonial.</p>
                     </Ticket>
                 </Reveal>
@@ -128,7 +128,7 @@ export function Discounts() {
             </div>
 
             {/* collected passes */}
-            <div aria-live="polite" className="mt-8 rounded-3xl border-2 border-dashed border-[#bba8d8]/50 p-6 text-center">
+            <div aria-live="polite" className="mt-8 rounded-3xl border-2 border-dashed border-[#8fe3b0]/50 p-6 text-center">
                 <p className="font-bold">
                     {picked.length ? `Your passes (${picked.length})` : "Your passes will appear here."}
                 </p>
@@ -136,7 +136,7 @@ export function Discounts() {
                     <>
                         <ul className="flex flex-wrap justify-center gap-2 pt-4">
                             {picked.map((id) => (
-                                <li key={id} className="rounded-full bg-[#f4ebdc] px-4 py-2 text-sm font-bold text-[#0b1024] transition duration-500 starting:-translate-y-4 starting:scale-50 starting:opacity-0">
+                                <li key={id} className="rounded-full bg-[#8fe3b0] px-4 py-2 text-sm font-bold text-[#0b1024] transition duration-500 starting:-translate-y-4 starting:scale-50 starting:opacity-0">
                                     {chips[id]}
                                 </li>
                             ))}
