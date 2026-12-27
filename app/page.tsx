@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { ArchHero } from "@/components/ArchHero";
 import { Marquee } from "@/components/Marquee";
 import { About } from "@/components/About";
+import { PlansTeaser } from "@/components/PlansTeaser";
 import { Timeline } from "@/components/Timeline";
 import { Founders } from "@/components/Founders";
 import { Intern } from "@/components/Intern";
@@ -18,6 +19,7 @@ export default function Home() {
       <ArchHero />
       <Marquee />
       <About />
+      <PlansTeaser />
       <Timeline />
       <Founders />
       <Intern />

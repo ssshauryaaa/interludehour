@@ -88,6 +88,15 @@ export const TIMELINE_CONTENT = {
   ],
 };
 
+export const PLANS_TEASER_CONTENT = {
+  headingPrefix: "Find your ",
+  headingEmphasis: "fit",
+  description:
+    "Explore our Starter, Standard, and Growth plans to see what your month looks like.",
+  ctaLabel: "View all plans →",
+  ctaHref: "/plans",
+};
+
 export interface PlanItem {
   name: string;
   price: string;
