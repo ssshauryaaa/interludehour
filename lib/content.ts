@@ -6,7 +6,7 @@ export type FormLinkKey =
   | "linkedin2";
 
 export const SITE_META = {
-  title: "Interlude Hour | Social media agency",
+  title: "Interlude Hour",
   description:
     "Website for Interlude Hour, a youth-run social media agency. Visitors can read about the agency, compare plans, meet the founders, and open client or internship application forms. Navy, cream and lavender design.",
 };

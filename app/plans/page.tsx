@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteInteractiveProvider } from "@/components/SiteInteractiveProvider";
 import { Navbar } from "@/components/Navbar";
 import { Plans } from "@/components/Plans";
+import { Discounts } from "@/components/Discounts";
 import { Cta } from "@/components/Cta";
 import { Footer } from "@/components/Footer";
 
@@ -18,6 +19,7 @@ export default function PlansPage() {
       <Navbar />
       <main className="pt-20">
         <Plans />
+        <Discounts />
       </main>
       <Cta />
       <Footer />
