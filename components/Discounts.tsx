@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ActionLink } from "./ActionLink";
 
 // Fades and lifts a card in the first time it scrolls into view
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
@@ -24,103 +25,128 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
         <div
             ref={ref}
             style={{ transitionDelay: `${delay}ms` }}
-            className={`transition duration-700 motion-reduce:transition-none ${shown ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"} ${className}`}
+            className={`transition duration-700 motion-reduce:transition-none ${shown ? "translate-x-0 rotate-0 opacity-100" : `opacity-0 motion-reduce:translate-x-0 motion-reduce:rotate-0 motion-reduce:opacity-100 ${delay % 2 ? "translate-x-16 rotate-3" : "-translate-x-16 -rotate-3"}`} ${className}`}
         >
             {children}
         </div>
     );
 }
 
-const card =
-    "h-full rounded-t-[5rem] rounded-b-3xl border border-white/15 bg-gradient-to-br from-[#242b55] to-[#11162f] px-6 pt-12 pb-7 text-center transition duration-300 hover:-translate-y-2 hover:border-[#bba8d8] hover:shadow-[0_20px_50px_#9d7bff55] motion-reduce:transition-none";
-const amount = "block text-5xl font-extrabold text-[#f4ebdc]";
-const title = "block pb-3 text-sm font-semibold tracking-widest text-[#bba8d8] uppercase";
+type Id = "commit" | "referral" | "founding" | "addon";
+
+const notch = "absolute size-7 rounded-full bg-[#0b1024]";
+
+function Ticket({ stub, label, name, picked, onPick, children }: {
+    stub: ReactNode; label: string; name: string; picked: boolean; onPick: () => void; children: ReactNode;
+}) {
+    return (
+        <article className={`group relative flex flex-col overflow-hidden rounded-3xl bg-[#1a2045] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_#9d7bff55] motion-reduce:transition-none md:flex-row ${picked ? "shadow-[0_0_0_2px_#f4ebdc,0_0_40px_#bba8d877]" : ""}`}>
+            {/* coloured stub */}
+            <div className="relative flex shrink-0 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#e3d8f8] to-[#9c86cc] p-6 text-center text-[#0b1024] md:w-60">
+                <span className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/50 transition-all duration-700 group-hover:left-[130%] motion-reduce:hidden" />
+                <strong className="text-5xl font-extrabold">{stub}</strong>
+                <span className="text-sm font-bold tracking-[0.3em] uppercase">{label}</span>
+            </div>
+            {/* perforation */}
+            <div aria-hidden="true" className="relative border-t-2 border-dashed border-white/30 md:border-t-0 md:border-l-2">
+                <span className={`${notch} -top-3.5 -left-3.5`} />
+                <span className={`${notch} -top-3.5 -right-3.5 md:top-auto md:-bottom-3.5 md:-left-3.5 md:right-auto`} />
+            </div>
+            <div className="flex grow flex-col items-start gap-3 p-6 md:flex-row md:items-center md:justify-between md:gap-6">
+                <div>
+                    <h3 className="text-xl font-extrabold text-[#f4ebdc]">{name}</h3>
+                    <div className="pt-1">{children}</div>
+                </div>
+                <button
+                    type="button"
+                    aria-pressed={picked}
+                    onClick={onPick}
+                    className={`min-h-12 w-full shrink-0 cursor-pointer rounded-full border-2 px-5 font-bold transition active:scale-90 md:w-36 ${picked ? "-rotate-3 border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-dashed border-[#bba8d8] hover:bg-white/10"}`}
+                >
+                    {picked ? "✓ Collected" : "Collect"}
+                </button>
+            </div>
+        </article>
+    );
+}
 
 export function Discounts() {
     const [months, setMonths] = useState<3 | 6>(3);
     const [upfront, setUpfront] = useState(false);
+    const [picked, setPicked] = useState<Id[]>([]);
+
+    const toggle = (id: Id) =>
+        setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+    const percent = months === 3 ? "10%" : "15%";
+
+    const chips: Record<Id, string> = {
+        commit: `${percent} · ${months} months${upfront ? " + 5% upfront" : ""}`,
+        referral: "₹1,000 referral",
+        founding: "₹1,000 founding client",
+        addon: "₹500 add-on perk",
+    };
+    const pill = (on: boolean) =>
+        `min-h-11 cursor-pointer rounded-full border px-4 text-sm font-bold transition active:scale-95 ${on ? "border-[#bba8d8] bg-[#bba8d8] text-[#0b1024]" : "border-white/25"}`;
+    const ticket = (id: Id) => ({ picked: picked.includes(id), onPick: () => toggle(id) });
 
     return (
-        <section id="discounts" className="mx-auto w-full max-w-5xl px-4 py-14 md:py-24">
-            <h2 className="text-center">Discounts</h2>
-            <p className="mx-auto pt-3 text-center">Ways to pay less for your interlude.</p>
+        <section id="discounts" className="mx-auto w-full max-w-4xl overflow-x-clip px-4 py-14 md:py-24">
+            <h2 className="text-center">Grab your passes</h2>
+            <p className="mx-auto pt-3 text-center">Collect the discounts you’d like to ask about.</p>
 
-            {/* Longer commitment + pay upfront */}
-            <Reveal className="pt-10">
-                <div className="grid grid-cols-1 gap-8 rounded-3xl border border-[#bba8d8]/40 bg-[#141936] px-4 py-6 text-center md:grid-cols-2 md:items-center md:p-10">
-                    <div>
-                        <span className={title}>Commit longer</span>
-                        <div role="group" aria-label="Retainer length" className="mx-auto flex max-w-xs justify-center gap-3">
+            <div className="flex flex-col gap-5 pt-10">
+                <Reveal>
+                    <Ticket {...ticket("commit")} stub={<span key={percent} className="inline-block transition duration-500 starting:scale-50 starting:opacity-0">{percent}</span>} label="off" name="Commit longer">
+                        <p>On a {months}-month retainer.</p>
+                        <div className="flex flex-wrap gap-2 pt-3">
                             {([3, 6] as const).map((m) => (
-                                <button
-                                    key={m}
-                                    type="button"
-                                    aria-pressed={months === m}
-                                    onClick={() => setMonths(m)}
-                                    className={`min-h-12 flex-1 cursor-pointer rounded-full border px-3 whitespace-nowrap md:flex-none md:px-6 font-bold transition active:scale-95 ${months === m ? "border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-white/20 hover:border-[#bba8d8]"}`}
-                                >
+                                <button key={m} type="button" aria-pressed={months === m} onClick={() => setMonths(m)} className={pill(months === m)}>
                                     {m} months
                                 </button>
                             ))}
-                        </div>
-                        <div className="pt-5">
-                            <button
-                                type="button"
-                                role="switch"
-                                aria-checked={upfront}
-                                onClick={() => setUpfront(!upfront)}
-                                className="inline-flex min-h-11 cursor-pointer items-center gap-3"
-                            >
-                                <span className={`flex h-7 w-12 items-center rounded-full p-1 transition ${upfront ? "bg-[#bba8d8]" : "bg-white/20"}`}>
-                                    <span className={`size-5 rounded-full bg-white transition ${upfront ? "translate-x-5" : ""}`} />
-                                </span>
-                                Pay upfront for the term
+                            <button type="button" aria-pressed={upfront} onClick={() => setUpfront(!upfront)} className={pill(upfront)}>
+                                {upfront ? "✓ " : "+ "}Pay upfront: extra 5%
                             </button>
                         </div>
-                    </div>
-
-                    <div aria-live="polite">
-                        <strong key={months} className="block text-6xl font-extrabold md:text-7xl text-[#f4ebdc] transition duration-500 starting:scale-75 starting:opacity-0">
-                            {months === 3 ? "10%" : "15%"}
-                        </strong>
-                        <span className="block">off your {months}-month retainer</span>
-                        <span
-                            className={`mt-4 inline-block rounded-2xl px-4 text-sm md:text-base py-2 font-bold transition duration-500 ${upfront ? "bg-[#bba8d8] text-[#0b1024] shadow-[0_0_24px_#bba8d8]" : "border border-dashed border-white/25 opacity-60"}`}
-                        >
-                            {upfront ? "+ extra 5% off, paid in full" : "Pay in full for an extra 5% off"}
-                        </span>
-                    </div>
-                </div>
-            </Reveal>
-
-            <div className="mx-auto grid max-w-sm grid-cols-1 gap-5 pt-6 md:max-w-none md:grid-cols-3 md:gap-6 md:pt-8">
-                <Reveal>
-                    <div className={card}>
-                        <span className={title}>Two-way referral</span>
-                        <strong className={amount}>₹1,000</strong>
-                        <p className="pt-3">off for you when you bring in a new client, and ₹1,000 off for them when they sign up with your reference.</p>
-                        <p className="pt-3 text-sm opacity-70">Applies after payment clears.</p>
-                    </div>
+                    </Ticket>
                 </Reveal>
-                <Reveal delay={150}>
-                    <div className={card}>
-                        <span className={title}>Founding client</span>
-                        <strong className={amount}>₹1,000</strong>
-                        <p className="pt-3">off for our first 3 clients, in exchange for a testimonial.</p>
-                        <div aria-hidden="true" className="flex justify-center gap-2 pt-4">
-                            {[1, 2, 3].map((n) => (
-                                <span key={n} className="grid h-12 w-9 place-items-center rounded-t-full border-2 border-[#bba8d8] font-bold">{n}</span>
+                <Reveal delay={151}>
+                    <Ticket {...ticket("referral")} stub="₹1,000" label="each" name="Two-way referral">
+                        <p>₹1,000 off for you and for the new client who signs up with your reference, after payment clears.</p>
+                    </Ticket>
+                </Reveal>
+                <Reveal delay={100}>
+                    <Ticket {...ticket("founding")} stub="₹1,000" label="off" name="Founding client">
+                        <p>For our first 3 clients, in exchange for a testimonial.</p>
+                    </Ticket>
+                </Reveal>
+                <Reveal delay={251}>
+                    <Ticket {...ticket("addon")} stub="₹500" label="off" name="Add-on perk">
+                        <p>On additional features and add-ons bundled with a social plan.</p>
+                    </Ticket>
+                </Reveal>
+            </div>
+
+            {/* collected passes */}
+            <div aria-live="polite" className="mt-8 rounded-3xl border-2 border-dashed border-[#bba8d8]/50 p-6 text-center">
+                <p className="font-bold">
+                    {picked.length ? `Your passes (${picked.length})` : "Your passes will appear here."}
+                </p>
+                {picked.length > 0 && (
+                    <>
+                        <ul className="flex flex-wrap justify-center gap-2 pt-4">
+                            {picked.map((id) => (
+                                <li key={id} className="rounded-full bg-[#f4ebdc] px-4 py-2 text-sm font-bold text-[#0b1024] transition duration-500 starting:-translate-y-4 starting:scale-50 starting:opacity-0">
+                                    {chips[id]}
+                                </li>
                             ))}
+                        </ul>
+                        <p className="pt-4 text-sm opacity-75">Mention these when you enquire. Ask us which ones can be combined.</p>
+                        <div className="pt-4">
+                            <ActionLink formKey="client" className="btn">Ask about my passes</ActionLink>
                         </div>
-                    </div>
-                </Reveal>
-                <Reveal delay={300}>
-                    <div className={card}>
-                        <span className={title}>Add-on perk</span>
-                        <strong className={amount}>₹500</strong>
-                        <p className="pt-3">off additional features and add-ons when you bundle them with a social plan.</p>
-                    </div>
-                </Reveal>
+                    </>
+                )}
             </div>
         </section>
     );
