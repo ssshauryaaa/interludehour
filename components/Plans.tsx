@@ -169,61 +169,66 @@ export function Plans() {
         </button>
       </div>
 
-      {compare && (
-        <div className="pt-10 transition duration-500 starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none">
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#141936]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-y-0 left-0 bg-[#bba8d826] transition-transform duration-300 motion-reduce:transition-none"
-              style={{ width: `${100 / plans.length}%`, transform: `translateX(${index * 100}%)` }}
-            />
-            <table className="relative w-full table-fixed border-collapse text-center text-sm sm:text-base">
-              <caption className="sr-only">Comparison of all plans</caption>
-              <thead>
-                <tr>
-                  {plans.map((p, i) => (
-                    <th key={p.name} scope="col" className="p-2 sm:p-4">
-                      <button
-                        type="button"
-                        aria-pressed={i === index}
-                        onClick={() => choose(i)}
-                        className={`min-h-12 w-full cursor-pointer rounded-full border font-bold transition sm:text-xl ${i === index ? "border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-white/20 hover:border-[#bba8d8]"}`}
-                      >
-                        {p.name}
-                      </button>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              {(
-                [
-                  ["Price", (p) => p.price],
-                  ["Posts & reels", (p) => `${p.posts - p.reels} posts + ${p.reels} reels`],
-                  ["Stories", (p) => p.stories],
-                  ["Platforms", (p) => p.platforms],
-                  ["Check-ins & shoots", (p) => p.support],
-                  ["Website", (p) => p.website],
-                ] as [string, (p: (typeof plans)[number]) => string | number][]
-              ).map(([label, value]) => (
-                <tbody key={label} className="border-t border-white/10">
-                  <tr>
-                    <th scope="rowgroup" colSpan={plans.length} className="px-3 pt-5 pb-1 text-xs font-semibold tracking-widest text-[#bba8d8] uppercase">
-                      {label}
-                    </th>
-                  </tr>
+      <div
+        inert={!compare}
+        className={`grid grid-cols-1 transition-[grid-template-rows,opacity] duration-700 ease-in-out motion-reduce:transition-none ${compare ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="pt-10">
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#141936]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 bg-[#bba8d826] transition-transform duration-300 motion-reduce:transition-none"
+                style={{ width: `${100 / plans.length}%`, transform: `translateX(${index * 100}%)` }}
+              />
+              <table className="relative w-full table-fixed border-collapse text-center text-sm sm:text-base">
+                <caption className="sr-only">Comparison of all plans</caption>
+                <thead>
                   <tr>
                     {plans.map((p, i) => (
-                      <td key={p.name} className={`px-2 pt-1 pb-5 align-top leading-snug sm:px-4 ${i === index ? "font-semibold" : "opacity-75"}`}>
-                        {value(p)}
-                      </td>
+                      <th key={p.name} scope="col" className="p-2 sm:p-4">
+                        <button
+                          type="button"
+                          aria-pressed={i === index}
+                          onClick={() => choose(i)}
+                          className={`min-h-12 w-full cursor-pointer rounded-full border font-bold transition sm:text-xl ${i === index ? "border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-white/20 hover:border-[#bba8d8]"}`}
+                        >
+                          {p.name}
+                        </button>
+                      </th>
                     ))}
                   </tr>
-                </tbody>
-              ))}
-            </table>
+                </thead>
+                {(
+                  [
+                    ["Price", (p) => p.price],
+                    ["Posts & reels", (p) => `${p.posts - p.reels} posts + ${p.reels} reels`],
+                    ["Stories", (p) => p.stories],
+                    ["Platforms", (p) => p.platforms],
+                    ["Check-ins & shoots", (p) => p.support],
+                    ["Website", (p) => p.website],
+                  ] as [string, (p: (typeof plans)[number]) => string | number][]
+                ).map(([label, value]) => (
+                  <tbody key={label} className="border-t border-white/10">
+                    <tr>
+                      <th scope="rowgroup" colSpan={plans.length} className="px-3 pt-5 pb-1 text-xs font-semibold tracking-widest text-[#bba8d8] uppercase">
+                        {label}
+                      </th>
+                    </tr>
+                    <tr>
+                      {plans.map((p, i) => (
+                        <td key={p.name} className={`px-2 pt-1 pb-5 align-top leading-snug sm:px-4 ${i === index ? "font-semibold" : "opacity-75"}`}>
+                          {value(p)}
+                        </td>
+                      ))}
+                    </tr>
+                  </tbody>
+                ))}
+              </table>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }
