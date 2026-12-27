@@ -1,10 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { NAV_CONTENT } from "@/lib/content";
 import { ActionLink } from "./ActionLink";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
   const topRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
@@ -50,12 +54,24 @@ export function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       let current: number | null = null;
-      NAV_CONTENT.links.forEach((item, idx) => {
-        const section = document.querySelector(item.href);
-        if (section && section.getBoundingClientRect().top < window.innerHeight * 0.45) {
-          current = idx;
-        }
-      });
+
+      if (pathname === "/plans") {
+        current = NAV_CONTENT.links.findIndex((item) => item.href === "/plans");
+        if (current === -1) current = null;
+      } else {
+        NAV_CONTENT.links.forEach((item, idx) => {
+          const hashIndex = item.href.indexOf("#");
+          if (hashIndex === -1) return;
+          const selector = item.href.slice(hashIndex);
+          const section = document.querySelector(selector);
+          if (
+            section &&
+            section.getBoundingClientRect().top < window.innerHeight * 0.45
+          ) {
+            current = idx;
+          }
+        });
+      }
 
       setActiveIndex(current);
       activeIndexRef.current = current;
@@ -91,18 +107,26 @@ export function Navbar() {
       window.removeEventListener("resize", handleScroll);
       nav?.removeEventListener("transitionend", onTransitionEnd);
     };
-  }, [movePill]);
+  }, [movePill, pathname]);
 
   const highlightedIndex = hoverIndex !== null ? hoverIndex : activeIndex;
 
   return (
     <div className="top" ref={topRef}>
       <nav ref={navRef}>
-        <strong onClick={() => window.scrollTo({ top: 0 })}>
+        <strong
+          onClick={() => {
+            if (pathname === "/") {
+              window.scrollTo({ top: 0 });
+            } else {
+              router.push("/");
+            }
+          }}
+        >
           {NAV_CONTENT.brand}
         </strong>
         {NAV_CONTENT.links.map((item, idx) => (
-          <a
+          <Link
             key={item.href}
             href={item.href}
             ref={(el) => {
@@ -115,7 +139,7 @@ export function Navbar() {
             onBlur={() => setHoverIndex(null)}
           >
             {item.label}
-          </a>
+          </Link>
         ))}
         <ActionLink formKey={NAV_CONTENT.cta.form} className="btn">
           {NAV_CONTENT.cta.label}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FOOTER_CONTENT } from "@/lib/content";
 import { ActionLink } from "./ActionLink";
 import { CurrentYear } from "./CurrentYear";
@@ -18,9 +19,9 @@ export function Footer() {
         <div>
           <b>{FOOTER_CONTENT.exploreTitle}</b>
           {FOOTER_CONTENT.exploreLinks.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </div>
         <div>
@@ -39,7 +40,7 @@ export function Footer() {
         <span>
           © <CurrentYear /> {FOOTER_CONTENT.brand}
         </span>
-        <a href="#hero">{FOOTER_CONTENT.backToTop}</a>
+        <a href="#top">{FOOTER_CONTENT.backToTop}</a>
       </div>
     </footer>
   );

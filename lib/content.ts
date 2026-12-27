@@ -27,10 +27,10 @@ export const TOAST_MESSAGE =
 export const NAV_CONTENT = {
   brand: "Interlude Hour",
   links: [
-    { label: "About", href: "#about" },
-    { label: "Plans", href: "#plans" },
-    { label: "Founders", href: "#founders" },
-    { label: "Intern", href: "#join" },
+    { label: "About", href: "/#about" },
+    { label: "Plans", href: "/plans" },
+    { label: "Founders", href: "/#founders" },
+    { label: "Intern", href: "/#join" },
   ],
   cta: { label: "Join us", form: "client" as FormLinkKey },
 };
@@ -212,9 +212,9 @@ export const FOOTER_CONTENT = {
   subline2: "Take an interlude in the meanwhile.",
   exploreTitle: "Explore",
   exploreLinks: [
-    { label: "About", href: "#about" },
-    { label: "Plans", href: "#plans" },
-    { label: "Founders", href: "#founders" },
+    { label: "About", href: "/#about" },
+    { label: "Plans", href: "/plans" },
+    { label: "Founders", href: "/#founders" },
   ],
   workTitle: "Work with us",
   workLinks: [

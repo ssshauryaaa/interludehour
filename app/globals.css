@@ -338,19 +338,20 @@ nav a:active {
 
 @media (max-width: 40rem) {
   .top nav {
-    border-radius: 1.5rem;
-    justify-content: space-between;
-    padding: 0.4rem;
+    border-radius: 99px;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.5rem;
   }
   .top nav strong {
-    width: 100%;
-    text-align: center;
+    display: none;
   }
   .top nav .btn {
     display: none;
   }
   .top nav a:not(.btn) {
-    padding: 0.65rem 0.8rem;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.75rem;
   }
 }
 
