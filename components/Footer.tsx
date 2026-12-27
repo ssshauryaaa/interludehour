@@ -1,0 +1,46 @@
+import { FOOTER_CONTENT } from "@/lib/content";
+import { ActionLink } from "./ActionLink";
+import { CurrentYear } from "./CurrentYear";
+
+export function Footer() {
+  return (
+    <footer>
+      <div className="cols">
+        <div>
+          <strong>{FOOTER_CONTENT.brand}</strong>
+          <p>{FOOTER_CONTENT.tagline}</p>
+          <p>
+            {FOOTER_CONTENT.subline1}
+            <br />
+            {FOOTER_CONTENT.subline2}
+          </p>
+        </div>
+        <div>
+          <b>{FOOTER_CONTENT.exploreTitle}</b>
+          {FOOTER_CONTENT.exploreLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <div>
+          <b>{FOOTER_CONTENT.workTitle}</b>
+          {FOOTER_CONTENT.workLinks.map((link) => (
+            <ActionLink key={link.label} formKey={link.form}>
+              {link.label}
+            </ActionLink>
+          ))}
+        </div>
+      </div>
+      <div className="big" aria-hidden="true">
+        {FOOTER_CONTENT.bigText}
+      </div>
+      <div className="end">
+        <span>
+          © <CurrentYear /> {FOOTER_CONTENT.brand}
+        </span>
+        <a href="#hero">{FOOTER_CONTENT.backToTop}</a>
+      </div>
+    </footer>
+  );
+}
