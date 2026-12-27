@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FOOTER_CONTENT } from "@/lib/content";
+import { PAGES } from "@/lib/legal";
 import { ActionLink } from "./ActionLink";
 import { CurrentYear } from "./CurrentYear";
 
@@ -30,6 +31,14 @@ export function Footer() {
             <ActionLink key={link.label} formKey={link.form}>
               {link.label}
             </ActionLink>
+          ))}
+        </div>
+        <div>
+          <b>Policies</b>
+          {Object.entries(PAGES).map(([slug, page]) => (
+            <Link key={slug} href={`/${slug}`}>
+              {page.title}
+            </Link>
           ))}
         </div>
       </div>
