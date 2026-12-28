@@ -31,6 +31,7 @@ export const NAV_CONTENT = {
     { label: "Plans", href: "/plans" },
     { label: "Founders", href: "/#founders" },
     { label: "Intern", href: "/#join" },
+    { label: "Contact", href: "/contact" },
   ],
   cta: { label: "Join us", form: "client" as FormLinkKey },
 };

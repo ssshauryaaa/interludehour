@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { SiteInteractiveProvider } from "@/components/SiteInteractiveProvider";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import ButtonWithIcon from "@/components/ui/button-witn-icon";
 
 const CONTACT = {
     email: "interludehour@gmail.com",
+    linkedin: "https://www.linkedin.com/company/interlude-hour/",
     asideText: "Want to see which plan fits your brand?",
     topics: ["Social media", "Reels", "Website", "Shoots"],
+    teams: ["Creative", "Production", "Management"],
 };
 
 const FIELDS = [
@@ -46,7 +51,7 @@ const revealClass =
     "transition duration-700 ease-out data-[hidden]:translate-y-16 data-[hidden]:opacity-0 motion-reduce:transition-none";
 
 export default function ContactPage() {
-    const [topic, setTopic] = useState(CONTACT.topics[0]);
+    const [topic, setTopic] = useState(CONTACT.teams[0]);
     const [sent, setSent] = useState(false);
     const root = useRef<HTMLElement>(null);
 
@@ -95,11 +100,13 @@ export default function ContactPage() {
         e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
     };
 
-    // send button leans toward the cursor
-    const magnet = (e: PointerEvent<HTMLButtonElement>) => {
-        if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.2}px ${(e.clientY - r.top - r.height / 2) * 0.35}px`;
+    // touch screens have no hover, so a tap plays the same effect for a moment
+    const tap = (e: PointerEvent<HTMLElement>) => {
+        if (e.pointerType === "mouse") return;
+        const node = (e.target as Element).closest("[data-tap]");
+        if (!node) return;
+        node.setAttribute("data-press", "");
+        window.setTimeout(() => node.removeAttribute("data-press"), 450);
     };
 
     const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -111,97 +118,113 @@ export default function ContactPage() {
     };
 
     return (
-        <main ref={root} className="overflow-x-clip bg-[#10152d] text-[#f4ebdc]">
-            <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-[#bba8d8]" style={{ transform: "scaleX(var(--p, 0))" }} />
-            <Navbar />
+        <SiteInteractiveProvider>
+            <div id="top" />
+            <main ref={root} onPointerDown={tap} className="overflow-x-clip bg-[#10152d] text-[#f4ebdc]">
+                <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-[#bba8d8]" style={{ transform: "scaleX(var(--p, 0))" }} />
+                <Navbar />
 
-            <header className="px-2 pt-20 md:px-4">
-                <h1 className="!m-0">
-                    <span className="sr-only">Contact us</span>
-                    <span aria-hidden="true" className="flex h-[62vw] max-h-[620px] md:h-[52vw] gap-[0.8vw] will-change-transform" style={{ transform: "translateY(calc(var(--y, 0) * 0.3px))" }}>
-                        {LETTERS.map((d, i) => (
-                            <span key={i} className="min-w-0 flex-1 transition duration-700 ease-out starting:translate-y-24 starting:opacity-0 motion-reduce:transition-none" style={{ transitionDelay: `${i * 70}ms` }}>
-                                <svg viewBox="0 0 100 300" preserveAspectRatio="none" className="h-full w-full origin-bottom fill-[#f4ebdc] transition duration-300 hover:scale-y-110 hover:fill-[#bba8d8] motion-reduce:transform-none">
-                                    <path d={d} fillRule="evenodd" />
-                                </svg>
-                            </span>
-                        ))}
-                    </span>
-                </h1>
-            </header>
-
-            <div className="relative z-10 px-2 md:px-4">
-                <form onSubmit={submit} onPointerMove={spotlight} className="group/panel relative !m-0 -mt-[16vw] ml-auto w-full !max-w-none overflow-hidden border border-white/30 bg-[#10152d] px-5 py-8 sm:px-8 md:w-[90%] md:px-12 md:py-10 lg:px-16 lg:-mt-52 lg:w-[76%]">
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/panel:opacity-100" style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(187,168,216,0.16), transparent 70%)" }} />
-                    <p className="relative !m-0 !mb-10 !text-left text-sm font-bold uppercase">Reach us</p>
-
-                    <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-                        <div className="flex flex-col gap-5">
-                            {FIELDS.map((f) => (
-                                <div key={f.name} className="relative">
-                                    <input id={f.name} name={f.name} type={f.type} autoComplete={f.autoComplete} required={f.name !== "brand"} placeholder=" " className={inputClass} />
-                                    <label htmlFor={f.name} className={labelClass}>{f.label}</label>
-                                    <span className={lineClass} />
-                                </div>
+                <header className="px-2 pt-20 md:px-4">
+                    <h1 className="!m-0">
+                        <span className="sr-only">Contact us</span>
+                        <span aria-hidden="true" className="flex h-[62vw] max-h-[620px] md:h-[52vw] gap-[0.8vw] will-change-transform" style={{ transform: "translateY(calc(var(--y, 0) * 0.3px))" }}>
+                            {LETTERS.map((d, i) => (
+                                <span key={i} className="min-w-0 flex-1 transition duration-700 ease-out starting:translate-y-24 starting:opacity-0 motion-reduce:transition-none" style={{ transitionDelay: `${i * 70}ms` }}>
+                                    <svg data-tap viewBox="0 0 100 300" preserveAspectRatio="none" className="h-full w-full origin-bottom fill-[#f4ebdc] transition duration-300 hover:scale-y-110 hover:fill-[#bba8d8] data-[press]:scale-y-110 data-[press]:fill-[#bba8d8] motion-reduce:transform-none">
+                                        <path d={d} fillRule="evenodd" />
+                                    </svg>
+                                </span>
                             ))}
-                        </div>
+                        </span>
+                    </h1>
+                </header>
 
-                        <div className="flex flex-col gap-8">
-                            <div className="relative">
-                                <textarea id="message" name="message" rows={5} required placeholder=" " className={inputClass} />
-                                <label htmlFor="message" className={labelClass}>Type your message here</label>
-                                <span className={lineClass} />
+                <div className="relative z-10 px-2 md:px-4">
+                    <form onSubmit={submit} onPointerMove={spotlight} className="group/panel relative !m-0 -mt-[16vw] ml-auto w-full !max-w-none overflow-hidden border border-white/30 bg-[#10152d] px-5 py-8 sm:px-8 md:w-[90%] md:px-12 md:py-10 lg:px-16 lg:-mt-52 lg:w-[76%]">
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover/panel:opacity-100 group-active/panel:opacity-100" style={{ background: "radial-gradient(420px circle at var(--mx) var(--my), rgba(187,168,216,0.16), transparent 70%)" }} />
+                        <p className="relative !m-0 !mb-10 !text-left text-sm font-bold uppercase">Reach us</p>
+
+                        <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
+                            <div className="flex flex-col gap-5">
+                                {FIELDS.map((f) => (
+                                    <div key={f.name} className="relative">
+                                        <input id={f.name} name={f.name} type={f.type} autoComplete={f.autoComplete} required={f.name !== "brand"} placeholder=" " className={inputClass} />
+                                        <label htmlFor={f.name} className={labelClass}>{f.label}</label>
+                                        <span className={lineClass} />
+                                    </div>
+                                ))}
                             </div>
 
-                            <fieldset className="!m-0 !border-0 !p-0">
-                                <legend className="mb-3 text-sm">What is it about?</legend>
-                                <div className="flex flex-wrap gap-2">
-                                    {CONTACT.topics.map((t) => (
-                                        <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`min-h-11 cursor-pointer rounded-full border px-5 font-semibold transition duration-300 hover:-translate-y-1 active:scale-95 ${topic === t ? "border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-white/50 hover:border-white"}`}>
-                                            {t}
-                                        </button>
-                                    ))}
+                            <div className="flex flex-col gap-8">
+                                <div className="relative">
+                                    <textarea id="message" name="message" rows={5} required placeholder=" " className={inputClass} />
+                                    <label htmlFor="message" className={labelClass}>Type your message here</label>
+                                    <span className={lineClass} />
                                 </div>
-                            </fieldset>
 
-                            <button type="submit" onPointerMove={magnet} onPointerLeave={(e) => (e.currentTarget.style.translate = "")} className="group relative flex min-h-16 w-full cursor-pointer items-center justify-between gap-12 self-stretch overflow-hidden sm:self-end rounded-full border border-[#f4ebdc] px-8 text-2xl font-bold transition-all duration-200 hover:text-[#0b1024] sm:w-auto">
-                                <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-full bg-[#f4ebdc] transition duration-500 group-hover:translate-y-0 group-focus-visible:translate-y-0" />
-                                <span className="relative group-focus-visible:text-[#0b1024]">Send</span>
-                                <span aria-hidden="true" className="relative transition duration-300 group-hover:translate-x-3">→</span>
-                            </button>
-                            <p role="status" className="!m-0 min-h-6 text-sm">
-                                {sent && `Your email app should open. If not, write to ${CONTACT.email}.`}
-                            </p>
+                                <fieldset className="!m-0 !border-0 !p-0">
+                                    <legend className="mb-3 text-sm">What is it about?</legend>
+                                    <div className="flex flex-wrap gap-2">
+                                        {CONTACT.teams.map((t) => (
+                                            <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`min-h-11 cursor-pointer rounded-full border px-5 font-semibold transition duration-300 hover:-translate-y-1 active:scale-95 ${topic === t ? "border-[#f4ebdc] bg-[#f4ebdc] text-[#0b1024]" : "border-white/50 hover:border-white"}`}>
+                                                {t}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </fieldset>
+
+                                <ButtonWithIcon type="submit" data-tap className="w-full self-stretch bg-[#f4ebdc] text-[#10152d] hover:bg-[#f4ebdc] sm:w-fit sm:self-end">
+                                    Send message
+                                </ButtonWithIcon>
+                                <p role="status" className="!m-0 min-h-6 text-sm">
+                                    {sent && `Your email app should open. If not, write to ${CONTACT.email}.`}
+                                </p>
+                            </div>
                         </div>
-                    </div>
-                </form>
-            </div>
-
-            <div data-reveal className={`flex flex-col items-start justify-between gap-8 px-4 py-12 md:flex-row md:py-20 md:items-center md:px-8 ${revealClass}`}>
-                <h2 className="!m-0 !max-w-2xl !text-left !text-4xl sm:!text-5xl font-extrabold uppercase leading-[0.95] !text-[#f4ebdc] md:!text-7xl">Do you have a <em className="text-[#bba8d8] not-italic">question?</em></h2>
-                <a href="/#plans" className="flex aspect-square w-52 sm:w-60 shrink-0 flex-col items-center justify-center gap-4 self-center rounded-full bg-[#bba8d8] p-8 text-center text-[#10152d] transition duration-500 hover:-rotate-6 hover:scale-110 motion-reduce:transform-none">
-                    <span>{CONTACT.asideText}</span>
-                    <span className="font-extrabold uppercase underline underline-offset-4">View plans</span>
-                </a>
-            </div>
-
-            <div data-reveal className={`px-3 py-12 md:px-8 md:py-32 ${revealClass}`}>
-                <p className="text-center text-3xl font-extrabold md:text-5xl">Let’s start working together.</p>
-                <div className="relative mx-auto mt-8 flex max-w-6xl flex-col md:py-14">
-                    <a href={`mailto:${CONTACT.email}`} aria-label={`Email ${CONTACT.email}`} className="block fill-[#f4ebdc] transition duration-500 hover:scale-105 hover:fill-[#bba8d8] motion-reduce:transform-none">
-                        <svg aria-hidden="true" viewBox="0 0 1000 120" className="w-full">
-                            <text x="0" y="82" textLength="1000" lengthAdjust="spacing" className="text-[78px] font-extrabold">{CONTACT.email}</text>
-                        </svg>
-                    </a>
-                    <ul aria-label="What we help with" className="mt-10 flex flex-wrap justify-center gap-3 md:contents">
-                        {CONTACT.topics.map((t, i) => (
-                            <li key={t} className={`rounded-full border border-[#f4ebdc] bg-[#10152d] px-5 py-2 text-sm font-semibold transition duration-300 hover:rotate-0 hover:scale-125 hover:bg-[#bba8d8] hover:text-[#10152d] md:absolute ${SPOTS[i]}`}>
-                                {t}
-                            </li>
-                        ))}
-                    </ul>
+                    </form>
                 </div>
-            </div>
-        </main>
+
+                <div data-reveal className={`flex flex-col items-start justify-between gap-8 px-4 py-12 md:flex-row md:py-20 md:items-center md:px-8 ${revealClass}`}>
+                    <h2 className="!m-0 !max-w-2xl !text-left !text-4xl sm:!text-5xl font-extrabold uppercase leading-[0.95] !text-[#f4ebdc] md:!text-7xl">Do you have a <em className="text-[#bba8d8] not-italic">question?</em></h2>
+                    <div className="w-full md:max-w-md">
+                        {[
+                            { note: CONTACT.asideText, label: "View plans", href: "/#plans" },
+                            { note: "Want to learn with our team?", label: "Apply as intern", href: "https://forms.gle/ksE5cY5fU1Eg8Qm6A" },
+                            { note: "Follow our work", label: "LinkedIn", href: CONTACT.linkedin },
+                        ].map((l) => (
+                            <a data-tap key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group relative block overflow-hidden border-t border-white/30 px-4 py-6 last:border-b">
+                                <span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-[#bba8d8] transition-transform duration-500 group-hover:scale-x-100 group-data-[press]:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none" />
+                                <span className="relative flex items-center justify-between gap-4 transition-colors duration-300 group-hover:text-[#10152d] group-data-[press]:text-[#10152d] group-focus-visible:text-[#10152d]">
+                                    <span>
+                                        <span className="block text-base opacity-80">{l.note}</span>
+                                        <span className="mt-1 block text-2xl font-extrabold uppercase sm:text-3xl">{l.label}</span>
+                                    </span>
+                                    <span aria-hidden="true" className="text-3xl transition-transform duration-300 group-hover:translate-x-2">→</span>
+                                </span>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                <div data-reveal className={`px-3 py-12 md:px-8 md:py-32 ${revealClass}`}>
+                    <p className="text-center text-3xl font-extrabold md:text-5xl">Let’s start working together.</p>
+                    <div className="relative mx-auto mt-8 flex max-w-6xl flex-col md:py-14">
+                        <a data-tap href={`mailto:${CONTACT.email}`} aria-label={`Email ${CONTACT.email}`} className="block fill-[#f4ebdc] transition duration-500 hover:scale-105 hover:fill-[#bba8d8] data-[press]:scale-105 data-[press]:fill-[#bba8d8] motion-reduce:transform-none">
+                            <svg aria-hidden="true" viewBox="0 0 1000 120" className="w-full">
+                                <text x="0" y="82" textLength="1000" lengthAdjust="spacing" className="text-[78px] font-extrabold">{CONTACT.email}</text>
+                            </svg>
+                        </a>
+                        <ul aria-label="What we help with" className="mt-10 flex flex-wrap justify-center gap-3 md:contents">
+                            {CONTACT.topics.map((t, i) => (
+                                <li data-tap key={t} className={`rounded-full border border-[#f4ebdc] bg-[#10152d] px-5 py-2 text-sm font-semibold transition duration-300 hover:rotate-0 hover:scale-125 hover:bg-[#bba8d8] hover:text-[#10152d] data-[press]:scale-125 data-[press]:rotate-6 data-[press]:bg-[#bba8d8] data-[press]:text-[#10152d] md:absolute ${SPOTS[i]}`}>
+                                    {t}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </main>
+            <Footer />
+        </SiteInteractiveProvider>
     );
 }

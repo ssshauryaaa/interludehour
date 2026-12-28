@@ -44,8 +44,8 @@ export function Navbar() {
     const onScroll = () => {
       let current: number | null = null;
       NAV_CONTENT.links.forEach((item, i) => {
-        if (pathname === "/plans") {
-          if (item.href === "/plans") current = i;
+        if (pathname !== "/") {
+          if (item.href === pathname) current = i;
           return;
         }
         const hash = item.href.indexOf("#");
